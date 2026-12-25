@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/**
+ * RoadWallet Design Tokens & Typography Theme
+ * Uses Tailwind CSS v4 @theme directive to define brand colors (Navy, Emerald,
+ * Crisp Slate Neutrals) and intentional font pairing:
+ *  - Display / Headings: Plus Jakarta Sans
+ *  - Body Prose / UI: DM Sans
+ *  - Monetary Ledger Values: IBM Plex Mono (with tabular numerals)
+ */
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #091322;
+  --color-navy-900: #0f1e36;
+  --color-navy-800: #162a4a;
+  --color-navy-700: #1e3a63;
+  --color-navy-600: #2b4f82;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Reusable helper to keep currency columns strictly vertically aligned */
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth compositor-only entrance animations respecting reduced motion */
+@keyframes rw-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rw-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes rw-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: rw-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: rw-scale-in 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-in {
+  animation: rw-slide-in-right 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-scale-in,
+  .animate-toast-in {
+    animation: none;
+  }
+}
+
+/* Subtle horizontal scrollbar styling for mobile filter bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

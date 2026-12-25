@@ -1,0 +1,6 @@
+{
+  "name": "RoadWallet",
+  "description": "A modern travel expense management dashboard for tracking group expenses, splitting costs equally, visualizing category spending, and calculating who owes whom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
